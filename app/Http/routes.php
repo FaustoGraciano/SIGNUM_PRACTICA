@@ -14,3 +14,6 @@
 Route::get('/', function () {
     return view('welcome');
 });
+
+//ruta para el abm de usuarios
+Route::resource('usuarios', 'UsuarioController', ['except' => ['show']]);

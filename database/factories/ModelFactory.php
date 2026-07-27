@@ -11,11 +11,30 @@
 |
 */
 
-$factory->define(App\User::class, function (Faker\Generator $faker) {
+use Faker\Generator as Faker;
+
+$factory->define(App\User::class, function (Faker $faker) {
     return [
         'name' => $faker->name,
-        'email' => $faker->safeEmail,
-        'password' => bcrypt(str_random(10)),
+        'email' => $faker->unique()->safeEmail,
+        'password' => bcrypt('password'),
         'remember_token' => str_random(10),
+    ];
+});
+
+$factory->define(App\Evento::class, function (Faker $faker) {
+    // Arreglo de tipos definido directamente para evitar que Faker reciba null y falle count()
+    $tipos = ['ingreso', 'egreso', 'novedad', 'incidente', 'ronda', 'otro'];
+    $turnos = ['mañana', 'tarde', 'noche'];
+
+    return [
+        'user_id' => function () {
+            return \DB::table('users')->inRandomOrder()->first()->id;
+        },
+        'fecha_evento' => $faker->dateTimeBetween('-1 month', 'now')->format('Y-m-d'),
+        'hora_evento' => $faker->time('H:i:s'),
+        'tipo_evento' => $faker->randomElement($tipos),
+        'turno' => $faker->randomElement($turnos),
+        'descripcion' => $faker->sentence(12),
     ];
 });
