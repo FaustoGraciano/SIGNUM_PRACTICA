@@ -2,22 +2,35 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Libro de Actas</title>
-    <!-- Bootstrap 3 (Estándar de Laravel 5.2) -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Libro de Actas de Guardia')</title>
 </head>
 <body>
-    <nav class="navbar navbar-default">
-        <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#">Libro de Actas</a>
-            </div>
-        </div>
-    </nav>
 
-    <div class="container">
+    @if (Auth::check())
+        <nav>
+            <a href="{{ route('eventos.index') }}">Libro de Actas</a>
+            <a href="{{ route('usuarios.index') }}">Usuarios</a>
+
+            <span>{{ Auth::user()->name }}</span>
+
+            <a href="{{ url('/logout') }}">Salir</a>
+        </nav>
+    @endif
+
+    <main>
+
+        @if (session('success'))
+            <div class="alert-success">{{ session('success') }}</div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert-error">{{ session('error') }}</div>
+        @endif
+
         @yield('content')
-    </div>
+
+    </main>
+
 </body>
 </html>

@@ -12,8 +12,16 @@
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/login');
 });
 
-//ruta para el abm de usuarios
-Route::resource('usuarios', 'UsuarioController', ['except' => ['show']]);
+// Auth
+Route::get('login', 'Auth\AuthController@getLogin');
+Route::post('login', 'Auth\AuthController@postLogin');
+Route::get('logout', 'Auth\AuthController@getLogout');
+
+// Rutas protegidas
+Route::group(['middleware' => 'auth'], function () {
+    Route::resource('usuarios', 'UsuarioController', ['except' => ['show']]);
+    Route::resource('eventos', 'EventoController', ['only' => ['index', 'create', 'store']]);
+});
