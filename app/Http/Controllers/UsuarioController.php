@@ -8,11 +8,11 @@ use Illuminate\Http\Request;
 class UsuarioController extends Controller
 {
     public function index()
-{
-    $usuarios = User::orderBy('name')->paginate(10);
+    {
+        $usuarios = User::orderBy('name')->paginate(10);
 
-    return view('usuarios.index', compact('usuarios'));
-}
+        return view('usuarios.index', compact('usuarios'));
+    }
 
     public function create()
     {
@@ -67,11 +67,11 @@ class UsuarioController extends Controller
     }
 
     public function destroy($id)
-{
-    $usuario = User::findOrFail($id);
-    $usuario->delete(); // borrado físico
+    {
+        $usuario = User::findOrFail($id);
+        $usuario->delete(); // borrado físico
 
-    return redirect()->route('usuarios.index')
-        ->with('success', 'Usuario eliminado correctamente.');
-}
+        return redirect()->route('usuarios.index')
+            ->with('success', 'Usuario eliminado correctamente.');
+    }
 }
