@@ -50,13 +50,13 @@ class UsuarioController extends Controller
         $this->validate($request, [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $usuario->id,
-            'password' => 'nullable|min:6|confirmed',
+            'password' => 'min:6|confirmed',
         ]);
 
         $usuario->name = $request->name;
         $usuario->email = $request->email;
 
-        if ($request->filled('password')) {
+        if (trim($request->input('password')) != '') {
             $usuario->password = bcrypt($request->password);
         }
 
