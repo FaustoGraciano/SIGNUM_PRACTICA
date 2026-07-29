@@ -13,7 +13,7 @@ class EventoController extends Controller
         $eventos = Evento::with('user')
             ->orderBy('fecha_evento', 'desc')
             ->orderBy('hora_evento', 'desc')
-            ->paginate(15);
+            ->get();
 
         return view('eventos.index', compact('eventos'));
     }

@@ -68,9 +68,6 @@
             </table>
         </div>
 
-        <div class="card-footer d-flex justify-content-center eventos-page__pagination">
-            {{ $eventos->links() }}
-        </div>
     </div>
 
     <script src="{{ url('/js/eventos.js') }}"></script>
