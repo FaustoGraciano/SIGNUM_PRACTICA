@@ -9,9 +9,37 @@
             <p class="text-muted mb-0">Historial cronológico de los eventos registrados en la guardia.</p>
         </div>
 
-        <a href="{{ route('eventos.create') }}" class="btn btn-primary eventos-page__new-event-button">
-            Nuevo evento
-        </a>
+        <div class="d-flex flex-column flex-sm-row gap-2">
+            <button type="button" id="eventos-exportar-excel" class="btn btn-outline-success eventos-page__export-button">
+                Exportar a Excel
+            </button>
+
+            <a href="{{ route('eventos.create') }}" class="btn btn-primary eventos-page__new-event-button">
+                Nuevo evento
+            </a>
+        </div>
+    </div>
+
+    <div id="eventos-filters-card" class="card eventos-filters-card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-5">
+                    <label class="form-label" for="filtro-tipo-evento">Tipo de evento</label>
+                    <select id="filtro-tipo-evento" class="form-select eventos-filters__select"></select>
+                </div>
+
+                <div class="col-12 col-md-5">
+                    <label class="form-label" for="filtro-turno-evento">Turno</label>
+                    <select id="filtro-turno-evento" class="form-select eventos-filters__select"></select>
+                </div>
+
+                <div class="col-12 col-md-2">
+                    <button type="button" id="eventos-limpiar-filtros" class="btn btn-outline-secondary w-100 eventos-filters__clear-button">
+                        Limpiar filtros
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div id="eventos-table-card" class="card eventos-page__card">
@@ -70,5 +98,6 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
     <script src="{{ url('/js/eventos.js') }}"></script>
 @endsection
