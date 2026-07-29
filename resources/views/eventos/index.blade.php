@@ -20,6 +20,19 @@
         </div>
     </div>
 
+    <div id="eventos-search-card" class="card eventos-search-card mb-4">
+        <div class="card-body">
+            <label class="form-label" for="buscador-eventos">Buscar eventos</label>
+            <input
+                type="search"
+                id="buscador-eventos"
+                class="form-control eventos-search__input"
+                placeholder="Buscar eventos..."
+                autocomplete="off"
+            >
+        </div>
+    </div>
+
     <div id="eventos-filters-card" class="card eventos-filters-card mb-4">
         <div class="card-body">
             <div class="row g-3 align-items-end">

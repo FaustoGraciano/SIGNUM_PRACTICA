@@ -4,7 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var turnoFilter = document.getElementById('filtro-turno-evento');
     var clearFiltersButton = document.getElementById('eventos-limpiar-filtros');
     var exportButton = document.getElementById('eventos-exportar-excel');
+    var searchInput = document.getElementById('buscador-eventos');
 
+    //Chequeo que se hayan cargado tabla y libreria de XLSX
     if (!table) {
         return;
     }
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    //Seteo variables ordenamiento, filtros y busquedas por default
     var tbody = table.tBodies[0];
     var sortState = {
         columnId: null,
@@ -25,6 +28,11 @@ document.addEventListener('DOMContentLoaded', function () {
         tipo: 'all',
         turno: 'all'
     };
+    var searchState = {
+        query: ''
+    };
+
+    //Traigo informacion de filas
     var rowData = collectRowData();
     var sortDefinitions = [
         {
@@ -59,9 +67,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     ];
 
+    //Seteo ordenamiento, filtros y busquedas por default
     inicializarFiltros();
     inicializarOrdenamiento();
+
+    //vinculo formas de ordenar tabla
     vincularEventosFiltros();
+    vincularBusqueda();
     vincularExportacion();
 
     if (rowData.length) {
@@ -82,7 +94,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 turnoSortValue: normalizeTurnSortValue(getCellText(row, 3)),
                 turnoFilterValue: normalizeTurnFilterValue(getCellText(row, 3)),
                 turnoFiltroLabel: getCellText(row, 3).replace(/\s+/g, ' ').trim(),
-                usuarioSortValue: normalizeString(getCellText(row, 4))
+                usuarioSortValue: normalizeString(getCellText(row, 4)),
+                searchText: normalizeString([
+                    getCellText(row, 0),
+                    getCellText(row, 1),
+                    getCellText(row, 2),
+                    getCellText(row, 3),
+                    getCellText(row, 4),
+                    getCellText(row, 5)
+                ].join(' '))
             };
         });
     }
@@ -163,6 +183,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function vincularBusqueda() {
+        if (!searchInput) {
+            return;
+        }
+
+        searchInput.addEventListener('input', function () {
+            searchState.query = normalizeString(searchInput.value);
+            actualizarTabla();
+        });
+    }
+
     function vincularExportacion() {
         if (!exportButton) {
             return;
@@ -184,6 +215,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         filterState.tipo = 'all';
         filterState.turno = 'all';
+        searchState.query = '';
+
+        if (searchInput) {
+            searchInput.value = '';
+        }
 
         actualizarTabla();
     }
@@ -285,7 +321,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function aplicarFiltros(rowsToRender) {
         rowsToRender.forEach(function (item) {
-            var visible = coincideConFiltros(item);
+            var visible = coincideConFiltros(item) && coincideConBusqueda(item);
 
             if (visible) {
                 item.row.classList.remove('d-none');
@@ -307,6 +343,14 @@ document.addEventListener('DOMContentLoaded', function () {
         return true;
     }
 
+    function coincideConBusqueda(item) {
+        if (searchState.query === '') {
+            return true;
+        }
+
+        return item.searchText.indexOf(searchState.query) !== -1;
+    }
+
     function actualizarEstadoSinResultados(rowsToRender) {
         var visibleCount = 0;
 
@@ -323,6 +367,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    //funcion para exportar a EXCEL
     function exportarVisibleAExcel() {
         if (typeof XLSX === 'undefined') {
             return;
@@ -483,7 +528,4 @@ document.addEventListener('DOMContentLoaded', function () {
         return normalizeString(value);
     }
 
-    // Exportación a Excel
-
-    // Búsqueda (opcional)
 });
