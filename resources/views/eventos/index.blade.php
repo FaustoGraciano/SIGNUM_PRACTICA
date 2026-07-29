@@ -3,33 +3,33 @@
 @section('title', 'Libro de Actas')
 
 @section('content')
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
-        <div>
+    <div id="eventos-page" class="eventos-page d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+        <div class="eventos-page__header">
             <h1 class="h2 mb-1">Libro de Actas</h1>
             <p class="text-muted mb-0">Historial cronológico de los eventos registrados en la guardia.</p>
         </div>
 
-        <a href="{{ route('eventos.create') }}" class="btn btn-primary">
+        <a href="{{ route('eventos.create') }}" class="btn btn-primary eventos-page__new-event-button">
             Nuevo evento
         </a>
     </div>
 
-    <div class="card">
+    <div id="eventos-table-card" class="card eventos-page__card">
         <div class="table-responsive">
-            <table class="table table-vcenter card-table">
+            <table id="eventos-table" class="table table-vcenter card-table eventos-table">
                 <thead>
-                    <tr>
-                        <th>Fecha</th>
-                        <th>Hora</th>
-                        <th>Tipo</th>
-                        <th>Turno</th>
-                        <th>Usuario</th>
-                        <th>Descripción</th>
+                    <tr class="eventos-table__header-row">
+                        <th id="eventos-column-fecha" class="eventos-table__header eventos-table__header--fecha">Fecha</th>
+                        <th id="eventos-column-hora" class="eventos-table__header eventos-table__header--hora">Hora</th>
+                        <th id="eventos-column-tipo" class="eventos-table__header eventos-table__header--tipo">Tipo</th>
+                        <th id="eventos-column-turno" class="eventos-table__header eventos-table__header--turno">Turno</th>
+                        <th id="eventos-column-usuario" class="eventos-table__header eventos-table__header--usuario">Usuario</th>
+                        <th id="eventos-column-descripcion" class="eventos-table__header eventos-table__header--descripcion">Descripción</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($eventos as $evento)
-                        <tr>
+                        <tr class="eventos-table__row">
                             <td class="text-nowrap">{{ $evento->fecha_evento }}</td>
                             <td class="text-nowrap">{{ $evento->hora_evento }}</td>
                             <td>
@@ -54,13 +54,13 @@
                                     <span class="text-muted">Sin turno</span>
                                 @endif
                             </td>
-                            <td class="fw-medium">{{ $evento->user->name }}</td>
-                            <td style="max-width: 420px; white-space: normal; word-break: break-word;">
+                            <td class="fw-medium eventos-table__user-name">{{ $evento->user->name }}</td>
+                            <td class="eventos-table__description-cell" style="max-width: 420px; white-space: normal; word-break: break-word;">
                                 <span class="text-body">{{ $evento->descripcion }}</span>
                             </td>
                         </tr>
                     @empty
-                        <tr>
+                        <tr class="eventos-table__empty-row">
                             <td colspan="6" class="text-center text-muted py-5">Todavía no hay eventos registrados.</td>
                         </tr>
                     @endforelse
@@ -68,8 +68,10 @@
             </table>
         </div>
 
-        <div class="card-footer d-flex justify-content-center">
+        <div class="card-footer d-flex justify-content-center eventos-page__pagination">
             {{ $eventos->links() }}
         </div>
     </div>
+
+    <script src="{{ url('/js/eventos.js') }}"></script>
 @endsection
