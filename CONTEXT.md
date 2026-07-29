@@ -27,7 +27,7 @@
 | Entorno local | **XAMPP 7.2.19-0-VC15** (Windows) |
 | Base de datos | **MySQL** |
 | Build tool de assets | Laravel 5.2 trae **Laravel Elixir** (Gulp), no Laravel Mix (eso es 5.4+). Para evitar complejidad de build, **se usa Bootstrap/Tabler vía CDN**, sin proceso de compilación local. |
-| Frontend (Fase 2, en curso) | **Bootstrap** — librería elegida: **Tabler** (vía CDN, sin build) |
+| Frontend (Fase 2, completada) | **Bootstrap** — librería elegida: **Tabler** (vía CDN, sin build) |
 | JS adicional (Fase 3, pendiente) | JavaScript puro o DataTables.js para ordenar/filtrar client-side; **SheetJS (xlsx.js)** para exportar a Excel (solo Excel, no CSV ni PDF) |
 
 ### ⚠️ Advertencia crítica de compatibilidad
@@ -162,16 +162,34 @@ Usa `@if (Auth::check())` (no `@auth`) para mostrar nav solo si hay sesión. Mue
 - [x] Login/logout manual funcionando (`AuthController`)
 - [x] ABM de Usuarios completo
 - [x] Alta y visualización de Eventos completo
+- [x] Fase 2: rediseño visual completo con Tabler vía CDN
 - [ ] 🔴 Confirmar y cerrar definitivamente el bug de redirect loop en `/login`
-- [ ] Fase 2: aplicar Tabler (Bootstrap) vía CDN a todo el frontend — **en curso**
 - [ ] Fase 3: JS para ordenar/filtrar client-side + exportación a Excel con SheetJS
 
 ---
 
-## 7. Notas para la IA que continúe este proyecto
+## 7. Frontend (Fase 2)
+
+Se integró Tabler mediante CDN para el frontend de la aplicación.
+
+- No se utiliza npm.
+- No se utiliza Laravel Mix.
+- No se utiliza proceso de build local.
+- Se rediseñó el layout principal.
+- Se rediseñó el Login.
+- Se rediseñó completamente el ABM de Usuarios.
+- Se rediseñó completamente el módulo de Eventos.
+- El rediseño fue exclusivamente visual.
+- No se modificó la lógica de negocio.
+- No se modificaron Controllers, Models, Migraciones ni Base de Datos salvo lo estrictamente necesario para el frontend.
+
+---
+
+## 8. Notas para la IA que continúe este proyecto
 
 - Verificar siempre compatibilidad real con **Laravel 5.2 / PHP 7.2.19** antes de sugerir cualquier método, regla de validación o directiva Blade — ya hubo 3 casos confirmados de features de 5.3+ usadas por error (ver tabla en sección 2).
 - No reintroducir `SoftDeletes`.
 - No usar Laravel Mix/Elixir para el frontend — se optó por CDN para evitar build tooling en un entorno tan viejo.
 - El archivo de rutas es `app/Http/routes.php`, no `routes/web.php`.
 - Las rutas de login/logout no tienen nombre asignado (`->name()`); si se necesita `route('login')`, hay que agregarlo primero.
+- La siguiente etapa del proyecto será la Fase 3: ordenamiento client-side, filtros, búsqueda y exportación únicamente a Excel mediante SheetJS. Esas funcionalidades todavía no están implementadas.
